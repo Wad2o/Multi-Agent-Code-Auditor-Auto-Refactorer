@@ -1,7 +1,6 @@
-from  importlib.metadata import version
-#from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version
 
-def get_version()->str:
-  
+
+def get_version() -> str:
+
     return version("code-auditor")
-
