@@ -8,7 +8,7 @@ import code_auditor
 
 
 def fake_version(name: str) -> str:
-    raise RuntimeError(name)
+    raise PackageNotFoundError(name)
 
 
 def test_get_version_matches_pyproject() -> None:
