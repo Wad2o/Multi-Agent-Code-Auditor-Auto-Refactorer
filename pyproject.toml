@@ -11,7 +11,6 @@ requires-python = ">=3.12"
 license = { text = "MIT" }
 classifiers = [
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
 ]
 dependencies = ["pydantic>=2"]
@@ -22,6 +21,7 @@ dev = [
     "pytest-cov>=4.1.0",
     "ruff>=0.3.0",
     "mypy>=1.9.0",
+    "bandit>=1.7",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -31,8 +31,10 @@ packages = ["src/code_auditor"]
 minversion = "8.0"
 addopts = "-ra -q --strict-markers"
 testpaths = ["tests"]
+markers = ["integration: tests that execute Bandit"]
 
 [tool.ruff]
+exclude = ["tests/fixtures"]
 target-version = "py312"
 line-length = 100
 src = ["src", "tests"]
@@ -49,6 +51,7 @@ select = [
 ]
 
 [tool.mypy]
+exclude = ["tests/fixtures"]
 python_version = "3.12"
 strict = true
 warn_unused_configs = true
