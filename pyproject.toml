@@ -13,7 +13,11 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
 ]
-dependencies = ["pydantic>=2"]
+dependencies = [
+    "pydantic>=2",
+    "tree-sitter",
+    "tree-sitter-python",
+]
 
 [project.optional-dependencies]
 dev = [
