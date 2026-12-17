@@ -18,10 +18,15 @@ class Confidence(StrEnum):
     HIGH = "high"
 
 
+class Tool(StrEnum):
+    BANDIT = "bandit"
+    SEMGREP = "semgrep"
+
+
 class Finding(BaseModel):
     model_config = ConfigDict(frozen=True)
 
-    tool: str = Field(min_length=1)
+    tool: Tool
     rule_id: str = Field(min_length=1)
     category: str = Field(min_length=1)
     message: str = Field(min_length=1)
