@@ -11,7 +11,6 @@ from code_auditor.core.grouping import attach_symbols
 from code_auditor.core.patching import apply_patch
 from code_auditor.core.verifier import is_fix_acceptable
 
-
 root = Path("demo")
 findings = normalize_bandit_report(run_bandit(root, 60), root)
 
